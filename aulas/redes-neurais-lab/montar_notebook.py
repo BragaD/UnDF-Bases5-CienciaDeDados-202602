@@ -908,12 +908,36 @@ Quase todos os parâmetros das três redes estão no mesmo lugar: na primeira ca
 
 ### Uma rede convolucional no início
 
-Uma camada **convolucional** troca essa ligação de todos com todos por **filtros** pequenos. Um filtro de 3 × 3 tem 9 pesos e 1 viés, e os mesmos 10 números são usados em todas as posições da imagem: o filtro desliza por ela e responde forte onde encontra o seu padrão (uma borda, um canto, um traço inclinado).
+Uma camada **convolucional** troca essa ligação de todos com todos por **filtros** pequenos. Um filtro é uma grade de pesos, por exemplo de 3 × 3, que transforma uma imagem em outra. À esquerda, uma foto; à direita, a mesma foto depois de um filtro que responde forte onde há uma borda e fica perto de zero onde a imagem é lisa.
+
+<img src="https://raw.githubusercontent.com/BragaD/UnDF-Bases5-CienciaDeDados-202602/main/aulas/redes-neurais-lab/imagens/valvula-original.png" width="360"> <img src="https://raw.githubusercontent.com/BragaD/UnDF-Bases5-CienciaDeDados-202602/main/aulas/redes-neurais-lab/imagens/valvula-sobel.png" width="360">
+
+<sub>Fotos: Simpsons contributor, <a href="https://commons.wikimedia.org/wiki/File:Valve_original_(1).PNG">Wikimedia Commons</a>, CC BY-SA 3.0.</sub>
+
+A conta é sempre a mesma. O filtro pousa sobre um quadrado de 3 × 3 da imagem, multiplica cada pixel pelo peso que está em cima dele e soma tudo: esse número é um pixel da saída. Depois anda uma posição e repete, até cobrir a imagem.
+
+<img src="https://raw.githubusercontent.com/BragaD/UnDF-Bases5-CienciaDeDados-202602/main/aulas/redes-neurais-lab/imagens/convolucao-com-numeros.gif" width="420">
+
+<sub>Animação: Michael Plotke, <a href="https://commons.wikimedia.org/wiki/File:2D_Convolution_Animation.gif">Wikimedia Commons</a>, CC BY-SA 3.0.</sub>
+
+Um filtro de 3 × 3 tem 9 pesos e 1 viés, e os mesmos 10 números são usados em todas as posições da imagem. Na foto acima, os pesos do filtro foram escolhidos à mão. Numa rede convolucional, eles são **aprendidos**, como qualquer outro peso.
+""")
+
+texto(r"""
+As duas camadas novas:
 
 - `Conv2D(8, 3)`: 8 filtros de 3 × 3. A saída são 8 imagens, uma por filtro.
 - `MaxPooling2D(2)`: fica com o maior valor de cada quadrado de 2 × 2, o que reduz a imagem à metade em cada lado.
 
-Depois de duas rodadas de filtro e redução, o que sobra é pequeno, e só então entram as camadas densas.
+<img src="https://raw.githubusercontent.com/BragaD/UnDF-Bases5-CienciaDeDados-202602/main/aulas/redes-neurais-lab/imagens/max-pooling-2x2.png" width="380">
+
+<sub>Figura: Aphex34, <a href="https://commons.wikimedia.org/wiki/File:Max_pooling.png">Wikimedia Commons</a>, CC BY-SA 4.0.</sub>
+
+Depois de duas rodadas de filtro e redução, o que sobra é pequeno, e só então entram as camadas densas. A figura abaixo é a LeNet-5, uma rede desse mesmo formato: em `6@28x28`, leia 6 imagens de 28 × 28, uma por filtro. A rede da próxima célula tem a mesma sequência de camadas, com outros tamanhos.
+
+<img src="https://raw.githubusercontent.com/BragaD/UnDF-Bases5-CienciaDeDados-202602/main/aulas/redes-neurais-lab/imagens/lenet5-arquitetura.png" width="900">
+
+<sub>Figura: Zhang, Lipton, Li e Smola, <a href="https://github.com/d2l-ai/d2l-en/blob/master/img/lenet.svg">Dive into Deep Learning</a>, CC BY-SA 4.0.</sub>
 """)
 
 codigo(r"""
@@ -1011,7 +1035,13 @@ plt.show()
 texto(r"""
 ### O que os filtros enxergam
 
-Em cima, os 8 filtros de 3 × 3 que a primeira camada convolucional aprendeu (azul é peso positivo, vermelho é negativo). Embaixo, a resposta de cada filtro a uma imagem de teste: as 8 imagens que saem da primeira camada.
+Cada filtro produz uma imagem, que mostra onde o padrão dele apareceu. A captura abaixo é de outra rede, parecida com a deste notebook, recebendo um 9 desenhado à mão: as 8 imagens que saem da primeira convolução (`conv1`), as mesmas depois da redução (`pool1`), as 16 da segunda convolução (`conv2`) e, na última linha, os 8 filtros aprendidos.
+
+<img src="https://raw.githubusercontent.com/BragaD/UnDF-Bases5-CienciaDeDados-202602/main/aulas/redes-neurais-lab/imagens/mnist-digito-mapas-de-ativacao.png" width="800">
+
+<sub>Captura de tela: makarov-mm, <a href="https://github.com/makarov-mm/cnn-digit-vis">cnn-digit-vis</a>, licença MIT.</sub>
+
+Agora com a rede que você acabou de ajustar. Em cima, os 8 filtros de 3 × 3 que a primeira camada convolucional aprendeu (azul é peso positivo, vermelho é negativo). Embaixo, a resposta de cada filtro a uma imagem de teste: as 8 imagens que saem da primeira camada.
 """)
 
 codigo(r"""
@@ -1042,6 +1072,16 @@ for j in range(8):
     eixos[1, j + 1].axis("off")
 plt.tight_layout()
 plt.show()
+""")
+
+texto(r"""
+### Em redes maiores
+
+Com dígitos de 28 × 28 e duas camadas convolucionais, os filtros não passam de traços e bordas. Em redes com dezenas de camadas, treinadas com fotos, cada camada combina o que a anterior detectou. A figura mostra o padrão que mais ativa alguns filtros de uma rede dessas, a GoogLeNet. Da esquerda para a direita, das primeiras camadas para as últimas: bordas, texturas, padrões, partes de objetos e objetos.
+
+<img src="https://raw.githubusercontent.com/BragaD/UnDF-Bases5-CienciaDeDados-202602/main/aulas/redes-neurais-lab/imagens/distill-bordas-a-objetos.jpg" width="600">
+
+<sub>Figura: Olah, Mordvintsev e Schubert, <a href="https://distill.pub/2017/feature-visualization/">Feature Visualization</a>, Distill, 2017, CC BY 4.0.</sub>
 """)
 
 texto(r"""
