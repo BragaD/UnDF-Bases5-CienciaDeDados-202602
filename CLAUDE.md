@@ -431,6 +431,8 @@ Duas camadas travadas: `pyproject.toml` + `uv.lock` fixam as versões; o `Docker
 
 Dependências: `jupyter`, `matplotlib`, `numpy`, `pandas`, `tqdm`, `requests`, `beautifulsoup4`, `html5lib`, `python-dateutil`, `pillow`, `scikit-learn` e `pytest`. **Teto de major em todas**; `pandas>=2,<3` não é burocracia — é o pandas 3 que quebrou dois exemplos do livro irmão sem levantar exceção.
 
+**`keras` e `tensorflow` existem só no grupo `aulas`** (`[dependency-groups]` do `pyproject.toml`), para o notebook de `aulas/redes-neurais-lab/`. O `uv sync --frozen` do Dockerfile não instala grupo nenhum, então o container e o CI seguem sem eles; no host, `uv sync --group aulas` (um `uv sync` sem o `--group` os remove do `.venv`). Nenhum chunk de `content/` pode importá-los.
+
 `scipy` **não** é dependência declarada — não use, mesmo que ele apareça instalado como transitiva do scikit-learn.
 
 Dois detalhes herdados, já pagos no Bases 3:
