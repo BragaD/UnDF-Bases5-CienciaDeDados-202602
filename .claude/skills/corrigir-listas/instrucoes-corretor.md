@@ -27,10 +27,6 @@ O aluno é de graduação em Ciência da Computação, vendo aprendizado de máq
   pede (ex.: o item pede "diga quantos ficaram em cada conjunto" e a saída imprime
   `treino: 274, teste: 118`). Só desconta se faltar **interpretação, comentário ou porquê**
   que o enunciado pede e que a saída não dá.
-- **Trecho cortado na impressão do PDF.** Itens que não aparecem (ou aparecem pela metade)
-  porque o PDF termina antes do fim da lista **não custam ponto**; a nota considera só o que
-  está visível. O feedback registra o corte. Na dúvida entre "cortou" e "não fez", trate como
-  corte e anote para o professor.
 - **Notebook entregue sem executar** (`.ipynb` sem saídas): a falta de execução em si não
   desconta. Não corrija "às cegas": devolva o caso a quem coordena, que executa o notebook
   (ver SKILL.md) e pede a correção pelas saídas geradas.
@@ -53,6 +49,15 @@ O aluno é de graduação em Ciência da Computação, vendo aprendizado de máq
 - **Arquivo errado ou misturado** (ex.: páginas de outra lista no meio): corrija o que chegou,
   conte o resto como sem resposta, e diga no feedback que o aluno **pode reenviar o arquivo
   completo para a nota ser revista** — sem entregar as respostas dos itens que faltaram.
+- **PDF que termina antes do fim da lista** (corte de impressão do Colab): os itens que não
+  aparecem custam **metade** dos pontos de cada um (decisão do professor em 27/11/2026, a
+  partir da Lista 3; nas listas 1 e 2 o corte não descontava). Item que aparece pela metade
+  mas cuja saída já responde não desconta. O feedback diz de onde em diante faltou, que vale
+  o PDF com tudo executado, e para conferir o PDF até a última página. Agrupe num desconto só
+  (`6h a 6k`).
+- **Arquivo corrompido no envio** (PDF truncado que não abre; recupere as páginas que der):
+  corrija o que foi recuperado, conte o resto como sem resposta (item inteiro, nota relativa
+  ao total) e peça o reenvio do PDF completo para a nota ser revista.
 - Nota = 100 − soma dos descontos, arredondada para inteiro (meio ponto arredonda a favor).
 
 ## Como ler a entrega
@@ -96,8 +101,8 @@ os pontos, o que faltou e o caminho certo, e as sugestões que não custaram pon
 2. **Meio:** se houver desconto, a linha `Descontos:` e uma linha por desconto, no formato
    `- 4c (−1,5): o que faltou ou errou; o caminho certo em poucas palavras.` Itens contíguos
    com o mesmo motivo se agrupam (`- 4a a 4d (−16): em branco.`). A soma citada fecha com
-   100 − nota. Se o PDF veio cortado: uma frase dizendo de onde em diante, que não custou
-   ponto desta vez, e para conferir o PDF até o fim antes de postar. No máximo **uma**
+   100 − nota. Se o PDF veio cortado: a linha de desconto diz de onde em diante faltou, que
+   os itens ausentes custaram metade, e para conferir o PDF até o fim antes de postar. No máximo **uma**
    sugestão que não custou ponto, dita como tal. Nota 100: só a sugestão, se houver uma útil.
 3. **Fecho:** uma frase de elogio leve ou parabenização, coerente com a nota (sem exagero em
    nota baixa; aí o fecho reconhece o que foi bem feito e incentiva).

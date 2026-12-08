@@ -28,6 +28,8 @@ disso vai para commit, para `content/`, nem para serviço externo. Confira `git 
 
 - AVA: `https://ava.undf.edu.br/course/view.php?id=3851`. Carregue a skill `claude-in-chrome`
   e liste as tarefas (`li.activity.modtype_assign`): cada "Lista Computacional N" tem um `cmid`.
+- Se a página do AVA abrir como "visitante", a sessão caiu no Chrome errado: há mais de um
+  navegador conectado. Liste-os e pergunte ao professor em qual ele está logado.
 - **Só se corrige lista com prazo vencido.** Lista ainda aberta fica de fora (o aluno pode
   reenviar); diga isso ao professor.
 - Na tabela de avaliação (`action=grading&perpage=-1`), veja quem entregou e **se já há nota
@@ -69,7 +71,9 @@ menor; tire o que couber em "o que NÃO desconta". Padrões que apareceram nas l
 
 | Caso | Decisão |
 |---|---|
-| PDF termina antes do fim (corte de impressão do Colab, comum depois de figura grande) | não desconta; o feedback registra |
+| PDF termina antes do fim (corte de impressão do Colab, comum depois de figura grande) | metade dos pontos dos itens ausentes (desde a Lista 3); o feedback explica |
+| PDF corrompido no envio (ex.: truncado em 2 MiB, não abre) | recuperar as páginas que der; o resto conta como sem resposta; feedback pede o reenvio |
+| reenvio depois de nota lançada | corrigir o arquivo novo do zero, guardar o JSON antigo como `.envio1.json`, relançar |
 | resposta aberta correta, mas vaga ou sem número | não desconta; vira sugestão |
 | célula de texto em branco, saída rotulada responde | não desconta |
 | célula de texto em branco onde se pedia interpretação/porquê | metade do item |

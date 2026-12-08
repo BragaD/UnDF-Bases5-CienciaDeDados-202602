@@ -71,6 +71,10 @@ def main() -> None:
             subprocess.run(["pdftotext", "-layout", str(pdf), str(destino / "texto.txt")], stderr=subprocess.DEVNULL)
             subprocess.run(["pdftoppm", "-r", "70", "-png", str(pdf), str(destino / "pg")], stderr=subprocess.DEVNULL)
             paginas = len(list(destino.glob("pg-*.png")))
+            if not (destino / "texto.txt").exists():
+                # PDF que o poppler não abre (ex.: upload truncado em 2 MiB, sem trailer)
+                obs.append(f"PDF ILEGÍVEL ({pdf.stat().st_size} bytes): tentar reparo ou pedir reenvio")
+                continue
             palavras = len((destino / "texto.txt").read_text(errors="replace").split())
             if palavras == 0:
                 obs.append("PDF só de imagem: ler as páginas")
